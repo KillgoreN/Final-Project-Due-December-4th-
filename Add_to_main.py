@@ -1,9 +1,8 @@
 from time import sleep
-from gpiozero import TonalBuzzer
+from gpiozero import TonalBuzzer import button
 from gpiozero.tones import Tone
 
 buzzer = TonalBuzzer(18)
-
 
 SONGS = {
     1: (0.4, JINGLE_BELLS.run),
