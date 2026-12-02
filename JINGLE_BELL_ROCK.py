@@ -1,3 +1,4 @@
+from time import sleep
 from gpiozero import TonalBuzzer
 from gpiozero.tones import Tone
 
