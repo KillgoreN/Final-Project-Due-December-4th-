@@ -1,28 +1,41 @@
+import RPi.GPIO as GPIO
+import keypad
+import ws2812Theo
+import ws2812Nick
+import JINGLE_BELLS.py
+import JINGLE_BELL_ROCK.py
+
 Mode = {
-    "1": ws2812Theo.run,
-    "2": ws2812Nick.run,
+    "1": [ws2812Theo.run, JINGLE_BELLS.JB_RUN]
+    "2": [ws2812Nick.run, JINGLE_BELLS_ROCK.JBR_RUN]
 }
 
-Song = {
-    "1": jingleBells,
-    "2": jingleBellRock,
-}
+print("Press a keypad button. Press Ctrl+C to stop.")
 
-song_proc = None
+try:
+    key = keypad.wait_for_key()
 
+    while True:
+        print(f"Pressed: {key}")
+        keypad.wait_release()
+        action = Mode.get(key)
 
-def stop_song():
-    global song_proc
-    if song_proc is not None:
-        song_proc.terminate()
-        song_proc.wait()            # make sure the buzzer pin is free
-        song_proc = None
+        if action is None:
+            print(f"No mode assigned to key {key}")
+            key = keypad.wait_for_key()
+            continue
 
+        try:
+            action()                       # play the mode
+            key = keypad.wait_for_key()    # finished normally, wait for next press
+        except keypad.KeyPressed as e:
+            key = e.key                    # interrupted, jump straight to the new mode
+        except Exception as e:
+            print(f"Mode {key} failed: {e}")
+            key = keypad.wait_for_key()
 
-def start_song(key):
-    """Run the song file for this key (silence if the key has none)."""
-    global song_proc
-    stop_song()
-    song = Song.get(key)
-    if song is not None:
-        song_proc = subprocess.Popen([sys.executable, song.__file__])
+except KeyboardInterrupt:
+    print("\nStopped.")
+
+finally:
+    GPIO.cleanup()
