@@ -10,7 +10,7 @@ SONGS = {
     2: (0.5, JINGLE_BELL_ROCK.run),
 }
 
-current_song = 0   # 0 = silent until set_song() is called
+current_song = 0  
 
 
 def set_song(key):
@@ -26,7 +26,7 @@ def run():
             continue
         beat, melody = SONGS[song]
         for note, beats in melody:
-            if current_song != song:      # new song picked: stop this one
+            if current_song != song:      
                 break
             if note:
                 buzzer.play(Tone(note))
