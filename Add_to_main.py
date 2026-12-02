@@ -10,48 +10,26 @@ SONGS = {
     2: (0.5, JINGLE_BELL_ROCK.run),
 }
 
-current_song = 0  
+current_song = 0   # 0 = silent until set_song() is called
+
 
 def set_song(key):
     global current_song
     current_song = key
 
 
-def play_song(key):
-    beat, melody = SONGS[key]
-    for note, beats in melody:
-        if current_song != key:
+def run():
+    while True:
+        song = current_song
+        if song not in SONGS:
+            sleep(0.05)
+            continue
+        beat, melody = SONGS[song]
+        for note, beats in melody:
+            if current_song != song:      # new song picked: stop this one
+                break
+            if note:
+                buzzer.play(Tone(note))
+            sleep(beats * beat * 0.85)
             buzzer.stop()
-            return False
-        duration = beats * beat
-        if note is None:
-            buzzer.stop()
-            sleep(duration)
-        else:
-            buzzer.play(Tone(note))
-            note_on = duration * 0.85
-            sleep(note_on)
-            buzzer.stop()
-            sleep(duration - note_on)
-    return True
-
-
-def Piezo():
-    try:
-        while True:
-            key = current_song
-            if key in SONGS:
-                if play_song(key):
-                    sleep(0.5)
-            else:
-                buzzer.stop()
-                sleep(0.05)
-    except KeyboardInterrupt:
-        pass
-    finally:
-        buzzer.stop()
-        buzzer.close()
-
-
-if __name__ == "__main__":
-    Piezo()
+            sleep(beats * beat * 0.15)
