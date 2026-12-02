@@ -2,9 +2,10 @@ import time
 from gpiozero import TonalBuzzer
 from gpiozero.tones import Tone
 
-BEAT = 0.4   # seconds per beat; raise to slow the song down
+BEAT = 0.4 
 
-# (note_name_or_None, duration_in_beats)
+buzzer = TonalBuzzer(18) 
+
 MELODY = [
     ("E4", 1.0), ("E4", 1.0), ("E4", 2.0),
     ("E4", 1.0), ("E4", 1.0), ("E4", 2.0),
@@ -28,8 +29,7 @@ MELODY = [
 ]
 
 
-def JB_RUN():
-    buzzer = TonalBuzzer(18) 
+def JB_RUN(): 
     try:
         while True:
             for note, beats in MELODY:
@@ -46,3 +46,4 @@ def JB_RUN():
 if __name__ == "__main__":
     signal.signal(signal.SIGTERM, lambda *a: sys.exit(0))  
     JB_RUN()
+
