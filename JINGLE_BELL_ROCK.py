@@ -1,4 +1,10 @@
-JINGLE_BELL_ROCK = [
+from gpiozero import TonalBuzzer
+from gpiozero.tones import Tone
+
+BEAT = 0.5   # seconds per beat; raise to slow the song down
+
+# (note_name_or_None, duration_in_beats)
+MELODY = [
     # --- Verse 1 ---
     ("D5", 0.5), ("D5", 0.5), ("D5", 1.0),
     ("C#5", 0.5), ("C#5", 0.5), ("C#5", 1.0),
@@ -69,3 +75,24 @@ JINGLE_BELL_ROCK = [
     ("A4", 0.5), ("B4", 0.5), ("A4", 0.5), ("F#4", 0.5),
     ("D5", 2.0),
 ]
+
+
+def run():
+    """Loop the song on the buzzer until the process is stopped."""
+    buzzer = TonalBuzzer(18)    # passive piezo buzzer on GPIO 18
+    try:
+        while True:
+            for note, beats in MELODY:
+                if note:
+                    buzzer.play(Tone(note))
+                time.sleep(beats * BEAT * 0.85)
+                buzzer.stop()
+                time.sleep(beats * BEAT * 0.15)
+    finally:
+        buzzer.stop()
+        buzzer.close()
+
+
+if __name__ == "__main__":
+    signal.signal(signal.SIGTERM, lambda *a: sys.exit(0))   # lets __main__.py stop the song cleanly
+    run()
