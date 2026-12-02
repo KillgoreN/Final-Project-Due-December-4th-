@@ -2,10 +2,14 @@ import RPi.GPIO as GPIO
 import keypad
 import ws2812Theo
 import ws2812Nick
+import ws2812EJ
+import JINGLE_BELL_ROCK
 
 Mode = {
     "1": ws2812Theo.run,
     "2": ws2812Nick.run,
+    "3": ws2812EJ.run,
+    "4": JINGLE_BELL_ROCK.JBR_RUN,
 }
 
 print("Press a keypad button. Press Ctrl+C to stop.")
