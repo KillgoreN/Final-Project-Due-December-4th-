@@ -28,9 +28,8 @@ MELODY = [
 ]
 
 
-def run():
-    """Loop the song on the buzzer until the process is stopped."""
-    buzzer = TonalBuzzer(18)    # passive piezo buzzer on GPIO 18
+def JB_RUN():
+    buzzer = TonalBuzzer(18) 
     try:
         while True:
             for note, beats in MELODY:
@@ -45,5 +44,5 @@ def run():
 
 
 if __name__ == "__main__":
-    signal.signal(signal.SIGTERM, lambda *a: sys.exit(0))   # lets __main__.py stop the song cleanly
-    run()
+    signal.signal(signal.SIGTERM, lambda *a: sys.exit(0))  
+    JB_RUN()
