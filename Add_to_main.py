@@ -1,34 +1,28 @@
-from time import sleep
-from gpiozero import TonalBuzzer import button
-from gpiozero.tones import Tone
-
-buzzer = TonalBuzzer(18)
-
-SONGS = {
-    1: (0.4, JINGLE_BELLS.run),
-    2: (0.5, JINGLE_BELL_ROCK.run),
+Mode = {
+    "1": ws2812Theo.run,
+    "2": ws2812Nick.run,
 }
 
-current_song = 0  
+Song = {
+    "1": jingleBells,
+    "2": jingleBellRock,
+}
+
+song_proc = None
 
 
-def set_song(key):
-    global current_song
-    current_song = key
+def stop_song():
+    global song_proc
+    if song_proc is not None:
+        song_proc.terminate()
+        song_proc.wait()            # make sure the buzzer pin is free
+        song_proc = None
 
 
-def run():
-    while True:
-        song = current_song
-        if song not in SONGS:
-            sleep(0.05)
-            continue
-        beat, melody = SONGS[song]
-        for note, beats in melody:
-            if current_song != song:      
-                break
-            if note:
-                buzzer.play(Tone(note))
-            sleep(beats * beat * 0.85)
-            buzzer.stop()
-            sleep(beats * beat * 0.15)
+def start_song(key):
+    """Run the song file for this key (silence if the key has none)."""
+    global song_proc
+    stop_song()
+    song = Song.get(key)
+    if song is not None:
+        song_proc = subprocess.Popen([sys.executable, song.__file__])
