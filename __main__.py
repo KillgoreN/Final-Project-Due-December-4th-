@@ -5,6 +5,7 @@ import ws2812Nick
 import ws2812EJ
 import JINGLE_BELL_ROCK
 
+# Mode control, mapping out what what pattern each number on the keypad corresponds to
 Mode = {
     "1": ws2812Theo.run,
     "2": ws2812Nick.run,
@@ -12,8 +13,10 @@ Mode = {
     "4": JINGLE_BELL_ROCK.JBR_RUN,
 }
 
+# Let user know Kepypad is active
 print("Press a keypad button. Press Ctrl+C to stop.")
 
+# Activates Keypad and controls 1, 2, 3, 4 output.
 try:
     key = keypad.wait_for_key()
 
