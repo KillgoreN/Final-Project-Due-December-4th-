@@ -4,7 +4,8 @@ A Raspberry Pi 5 drives a laser-cut green acrylic Christmas tree (15 in tall) fr
 
 ## 1. Build and wiring
 
-![Wiring diagram](images/wiring.svg)
+![Wiring diagram] <img width="1520" height="920" alt="wiring" src="https://github.com/user-attachments/assets/435e4c24-dad3-4213-acf7-9a2f5d737b11" />
+
 
 ### Parts
 
@@ -85,7 +86,8 @@ Each lighting mode calls `brightness()` every frame and scales its colours by th
 
 ## 3. Program flow chart
 
-![Program flow chart](images/flowchart.svg)
+![Program flow chart] <img width="1520" height="1440" alt="flowchart" src="https://github.com/user-attachments/assets/cb23697b-7142-4fdc-92c1-5cb8bc5548c8" />
+
 
 ### What each step does
 
