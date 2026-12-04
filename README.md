@@ -114,6 +114,8 @@ Each lighting mode calls `brightness()` every frame and scales its colours by th
 Gina, Maddie, Maria, all helped in various stages such as soldering, configuring the RGB strip and downloading the right libraries. They essentially helped us when we were stuck in the beginning of the project and helped us get going. 
 
 We used Claude to help format this READ.ME document. We also used many articles and other github repositories throughout our project. We used Claude when trying to get the keypad inputs to start the different modes as we were struggling with that part.
-Sources: 
 
+Sources: 
 Buzzer reference: https://docs.sunfounder.com/projects/davinci-kit/en/latest/python_pi5/pi5_1.2.2_passive_buzzer_python.html
+ws2812b RGB strip reference: https://core-electronics.com.au/guides/fully-addressable-rgb-raspberry-pi/
+
