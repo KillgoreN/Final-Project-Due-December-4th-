@@ -111,7 +111,7 @@ Each lighting mode calls `brightness()` every frame and scales its colours by th
 
 ## 5. References
 
-Gina, Maddie, Maria, all helped in various stages such as soldering, configuring the RGB strip and downloading the right libraries, they essentially helped us when we were stuck in the beginning of the project and helped us get going. 
+Gina, Maddie, Maria, all helped in various stages such as soldering, configuring the RGB strip and downloading the right libraries. They essentially helped us when we were stuck in the beginning of the project and helped us get going. 
 
-We also used Claude to help format this READ.ME Document, we also used many articles and other github repositories throughout our project, we used Claude when trying to get the keypad inputs to start the different modes as we were struggling with that part.
+We used Claude to help format this READ.ME document. We also used many articles and other github repositories throughout our project. We used Claude when trying to get the keypad inputs to start the different modes as we were struggling with that part.
 Sources: 
