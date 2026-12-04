@@ -108,3 +108,10 @@ Each lighting mode calls `brightness()` every frame and scales its colours by th
 | `slider.py` | ADS1115 reading of the slide pot, returned as brightness 0.0–1.0 |
 | `ws2812Theo.py`, `ws2812Nick.py`, `ws2812EJ.py` | the three LED lighting modes |
 | `JINGLE_BELL_ROCK.py` | the song played on the piezo speakers |
+
+## 5. References
+
+Gina, Maddie, Maria, all helped in various stages such as soldering, configuring the RGB strip and downloading the right libraries, they essentially helped us when we were stuck in the beginning of the project and helped us get going. 
+
+We also used Claude to help format this READ.ME Document, we also used many articles and other github repositories throughout our project, we used Claude when trying to get the keypad inputs to start the different modes as we were struggling with that part.
+Sources: 
