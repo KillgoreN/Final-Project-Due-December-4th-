@@ -1,4 +1,4 @@
-from rpi5_ws2812.ws2812 import Color, WS2812SpiDriver
+from rpi5_ws2812.ws2812 import Color, WS2812SpiDriver #Library controling the LEDs 
 from slider import brightness
 import keypad
 
@@ -9,10 +9,11 @@ def run():
     try:
         loop = 0
         while loop < 5:
+            #LEDS ligt up linearly one by one 
             for i in range(27):
                 b = brightness()
                 strip.set_pixel_color(i, Color(int(255 * b), 0, 0)) # Color of the light & and lights up each led one by one
-                strip.show()
+                strip.show() # Set LEDs to output 
                 keypad.sleep(0.1)
                 print(i)
 
