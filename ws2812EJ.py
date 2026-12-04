@@ -5,8 +5,6 @@ if __name__ == "__main__":
 
     # Initialize the WS2812 strip with 100 leds and SPI channel 0, CE0
     try:
-        i = 0
-        j = 0
         loop = 0
         strip = WS2812SpiDriver(spi_bus=0, spi_device=0, led_count= 27).get_strip()
         while loop < 10:
