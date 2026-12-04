@@ -265,7 +265,7 @@ if __name__ == "__main__":
            
 
         
-                
+            # Hold Pattern    
             time.sleep(100)
             loop +=1
             
