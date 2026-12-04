@@ -115,3 +115,5 @@ Gina, Maddie, Maria, all helped in various stages such as soldering, configuring
 
 We used Claude to help format this READ.ME document. We also used many articles and other github repositories throughout our project. We used Claude when trying to get the keypad inputs to start the different modes as we were struggling with that part.
 Sources: 
+
+Buzzer reference: https://docs.sunfounder.com/projects/davinci-kit/en/latest/python_pi5/pi5_1.2.2_passive_buzzer_python.html
