@@ -117,5 +117,9 @@ We used Claude to help format this READ.ME document. We also used many articles 
 
 Sources: 
 Buzzer reference: https://docs.sunfounder.com/projects/davinci-kit/en/latest/python_pi5/pi5_1.2.2_passive_buzzer_python.html
+
 ws2812b RGB strip reference: https://core-electronics.com.au/guides/fully-addressable-rgb-raspberry-pi/
 
+Slide Potentiometer references: https://newbiely.com/tutorials/raspberry-pi/raspberry-pi-potentiometer-led
+
+Keypad References: https://www.donskytech.com/setup-keypad-with-raspberry-pi/
